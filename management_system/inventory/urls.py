@@ -8,8 +8,10 @@ from .views import (
     ProductViewSet,
     InvoiceViewSet,
     InvoiceReportView,
+    MeView,
 )
 from rest_framework.authtoken.views import obtain_auth_token
+
 
 router = DefaultRouter()
 router.register('categories',CustomerCategoryViewSet,basename='category')
@@ -19,6 +21,7 @@ router.register('invoices',InvoiceViewSet,basename='invoice')
 urlpatterns = [
     path('',include(router.urls)),
     path('register/',RegisterView.as_view(),name='register'),
+    path('me/',MeView.as_view(),name='me'),
     path('profile/',ProfileView.as_view(),name='profile'),
     path('reports/invoices/',InvoiceReportView.as_view(),name='invoice-report'),
     path('login/',obtain_auth_token,name='login'),
